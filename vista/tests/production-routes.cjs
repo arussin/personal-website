@@ -31,7 +31,7 @@ const {chromium}=require(process.env.VISTA_PLAYWRIGHT_MODULE||'playwright');
   await page.locator('.va-events').click();await page.waitForTimeout(700);
   assert.equal(new URL(page.url()).pathname,'/events/');
   await page.locator('.va-earlier').click();
-  assert.ok(await page.locator('.va-event details').evaluateAll(items=>items.length===11&&items.every(item=>item.open)));
+  assert.ok(await page.locator('.va-event details').evaluateAll(items=>items.length===12&&items.every(item=>item.open)));
   await page.locator('.va-panel-tabs [data-view="photography"]').click();await page.waitForTimeout(450);
   assert.equal(new URL(page.url()).pathname,'/photography/');
   await page.goBack();await page.waitForTimeout(450);
