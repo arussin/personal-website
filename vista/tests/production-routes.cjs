@@ -17,7 +17,7 @@ const {chromium}=require(process.env.VISTA_PLAYWRIGHT_MODULE||'playwright');
    assert.equal(await page.locator('meta[name="robots"]').count(),0,'production is indexable');
    if(view==='Events'){
     assert.ok(await page.locator('.va-event details').evaluateAll(items=>items.length===3&&items.every(item=>item.open)));
-    assert.equal(await page.locator('.va-event').filter({hasText:'Bar Freda'}).locator('a').getAttribute('href'),'https://www.instagram.com/stories/highlights/17973199365102891/');
+    assert.equal(await page.locator('.va-event').first().locator('.va-venue').textContent(),'The Broadway · Brooklyn, NY');
     assert.equal(await page.locator('.va-event').filter({hasText:'Webster Hall'}).locator('a').getAttribute('href'),'https://www.instagram.com/stories/highlights/17895512346621706/');
    }else{
     await page.waitForFunction(()=>[...document.querySelectorAll('.va-photo img')].every(img=>img.complete&&img.naturalWidth>0));
@@ -31,7 +31,8 @@ const {chromium}=require(process.env.VISTA_PLAYWRIGHT_MODULE||'playwright');
   await page.locator('.va-events').click();await page.waitForTimeout(700);
   assert.equal(new URL(page.url()).pathname,'/events/');
   await page.locator('.va-earlier').click();
-  assert.ok(await page.locator('.va-event details').evaluateAll(items=>items.length===12&&items.every(item=>item.open)));
+  assert.ok(await page.locator('.va-event details').evaluateAll(items=>items.length===13&&items.every(item=>item.open)));
+  assert.equal(await page.locator('.va-event').filter({hasText:'Bar Freda'}).locator('a').getAttribute('href'),'https://www.instagram.com/stories/highlights/17973199365102891/');
   await page.locator('.va-panel-tabs [data-view="photography"]').click();await page.waitForTimeout(450);
   assert.equal(new URL(page.url()).pathname,'/photography/');
   await page.goBack();await page.waitForTimeout(450);
